@@ -2,10 +2,10 @@
 
 ## Current post — polish
 
+- Show actual code along the circles! For tuples for example
 - Introduce lingo like subset/superset more explicitly
 - Template literals glossed over — could use a focused explanation
 - `<code>` styling in scroll text
-- Zoom to `never` (viewBox zoom)
 - Minimap on the side
 - Label crowding on small circles (tuples, object types with long names)
 

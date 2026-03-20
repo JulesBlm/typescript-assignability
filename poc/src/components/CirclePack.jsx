@@ -70,7 +70,7 @@ export function CirclePack({ step }) {
 
   const displayNodes = isOff ? prevNodesRef.current || [] : nodes;
   const tvOff = isOff;
-  const viewBox = computeViewBox(nodes, step.focus);
+  const viewBox = computeViewBox(nodes, step.focus || []);
 
   return (
     <motion.svg
@@ -84,6 +84,8 @@ export function CirclePack({ step }) {
           displayNodes.map((node) => {
             const isLiteral = node.data.literal;
             const isContainer = !!node.children;
+            const isHighlighted =
+              step.highlight && step.highlight.includes(node.data.name);
             const pathId = `${uid}-${node.data.name}`;
 
             return (
@@ -121,6 +123,24 @@ export function CirclePack({ step }) {
                       : undefined
                   }
                 />
+                {isHighlighted && (
+                  <motion.circle
+                    initial={{ cx: node.x, cy: node.y, r: node.r + 4, opacity: 0 }}
+                    animate={{
+                      cx: node.x,
+                      cy: node.y,
+                      r: [node.r + 4, node.r + 10, node.r + 4],
+                      opacity: [0, 1, 1],
+                    }}
+                    transition={{
+                      r: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+                      opacity: { duration: 0.3 },
+                    }}
+                    fill="none"
+                    stroke="#e74c3c"
+                    strokeWidth={2}
+                  />
+                )}
                 {node.r > 15 && isContainer && (
                   <>
                     <motion.path

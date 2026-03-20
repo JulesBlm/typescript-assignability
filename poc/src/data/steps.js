@@ -193,7 +193,7 @@ export const STEPS = [
     title: "never \u2014 the empty set",
     text: "The bookend to unknown. If unknown contains everything, never contains nothing \u2014 zero values, the empty set.\n\nLook at the circle pack. never is a subtype of every other type \u2014 it sits at the very bottom of the hierarchy. A set with zero elements can't violate any constraint, so it fits inside every circle. You can assign never to any type. But nothing is assignable to never \u2014 no value exists that belongs to the empty set.",
     nodes: step14,
-    focus: ["never"],
+    highlight: ["never"],
   },
   {
     id: "never-in-practice",
